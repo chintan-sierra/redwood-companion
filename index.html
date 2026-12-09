@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Redwood Canyon Health</title>
+<link rel="icon" href="img/logo.png">
+<style>
+  :root { --green: #006838; --ink: #302E2D; --muted: #625E5B; --line: #D5D1CD; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    color: var(--ink); background: #F7F6F4;
+    display: grid; place-items: center; padding: 24px;
+  }
+  main { width: 100%; max-width: 380px; text-align: center; }
+  img.logo { width: 72px; height: 72px; border-radius: 18px; }
+  h1 { font-size: 24px; letter-spacing: -0.01em; margin: 20px 0 6px; }
+  p { color: var(--muted); margin: 0 0 24px; }
+  a.button {
+    display: block; padding: 15px 20px; border-radius: 14px;
+    background: var(--green); color: #fff; text-decoration: none; font-weight: 600;
+  }
+  .note { font-size: 13px; margin-top: 18px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="img/logo.png" alt="Redwood Canyon Health">
+  <section id="opening" hidden>
+    <h1>Opening your visit</h1>
+    <p>Libby is waiting in the Redwood Canyon app.</p>
+    <a class="button" id="open" href="#">Open the app</a>
+    <p class="note">Keep your call going. The app picks up where you are.</p>
+  </section>
+  <section id="idle">
+    <h1>Redwood Canyon Health</h1>
+    <p>Open this from the link Libby texts you during a call.</p>
+  </section>
+</main>
+<script>
+  // The companion link is <this page>#companion_auth=<token>. The token is a
+  // short-lived bearer credential: hand it to the app and drop it from the
+  // address bar. Never log it or send it anywhere else.
+  (function () {
+    var hash = location.hash || "";
+    if (!/(^|[#&])companion_auth=/.test(hash)) return;
+    var target = "redwoodcc://companion" + hash;
+    history.replaceState(null, "", location.pathname + location.search);
+    document.getElementById("idle").hidden = true;
+    document.getElementById("opening").hidden = false;
+    var open = document.getElementById("open");
+    open.href = target;
+    location.replace(target);
+  })();
+</script>
+</body>
+</html>
